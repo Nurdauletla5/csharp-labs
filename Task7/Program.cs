@@ -76,5 +76,28 @@ class Program
         Console.WriteLine();
         Console.WriteLine("Сұрыпталған тізім (пункт бойынша):");
         PrintTable(flights);
+
+                Console.WriteLine();
+        Console.Write("Іздейтін баратын пунктті енгізіңіз: ");
+        string query = (Console.ReadLine() ?? "").Trim();
+
+        bool found = false;
+        for (int i = 0; i < flights.Length; i++)
+        {
+            if (string.Equals(flights[i].Destination.Trim(), query, StringComparison.OrdinalIgnoreCase))
+            {
+                if (!found)
+                {
+                    Console.WriteLine("Табылған рейстер:");
+                    found = true;
+                }
+                Console.WriteLine($"Рейс №{flights[i].FlightNumber}, ұшақ типі: {flights[i].PlaneType}");
+            }
+        }
+
+        if (!found)
+        {
+            Console.WriteLine("табылмады");
+        }
     }
 }
