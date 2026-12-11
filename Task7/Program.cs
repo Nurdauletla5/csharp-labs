@@ -56,15 +56,15 @@ class Program
         }
 
         Console.WriteLine();
-        Console.WriteLine("Енгізілген тізім:");
+        Console.WriteLine("Сұрыпталған тізім (рейс нөмірі бойынша):");
         PrintTable(flights);
 
-        // Көпіршікті сұрыптау: баратын пункті бойынша өсу ретімен
+       // Көпіршікті сұрыптау: рейс нөмірі бойынша өсу ретімен
         for (int i = 0; i < flights.Length - 1; i++)
         {
             for (int j = 0; j < flights.Length - 1 - i; j++)
             {
-                if (string.Compare(flights[j].Destination, flights[j + 1].Destination, StringComparison.OrdinalIgnoreCase) > 0)
+                if (flights[j].FlightNumber > flights[j + 1].FlightNumber)
                 {
                     Aeroflot temp = flights[j];
                     flights[j] = flights[j + 1];
